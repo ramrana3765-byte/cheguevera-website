@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Che Guevara - Life and Legacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #8B0000;
+            --secondary: #D4AF37;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1548092372-0d1bd40894a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .language-selector select {
+            padding: 8px 15px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 40px 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .biography-section {
+            background-color: white;
+            padding: 60px 0;
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .biography-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .biography-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .biography-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .biography-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .biography-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .quote-section {
+            background: linear-gradient(rgba(139, 0, 0, 0.8), rgba(139, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .audio-section {
+            background-color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .audio-player {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .audio-title {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        audio {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .gallery-section {
+            padding: 60px 20px;
+            background-color: var(--light);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+            </select>
+        </div>
+        <div class="header-content">
+            <h1 id="header-title">Ernesto "Che" Guevara</h1>
+            <p class="subtitle" id="header-subtitle">Revolutionary, Physician, Author, Guerrilla Leader</p>
+        </div>
+    </header>
+
+    <section class="biography-section">
+        <div class="container">
+            <h2 class="section-title" id="biography-title">Biography</h2>
+            <div class="biography-content">
+                <div class="biography-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/640px-CheHigh.jpg" alt="Che Guevara">
+                </div>
+                <div class="biography-text">
+                    <p id="bio-text-1">Ernesto "Che" Guevara (1928-1967) was an Argentine Marxist revolutionary, physician, author, guerrilla leader, diplomat, and military theorist. A major figure of the Cuban Revolution, his stylized visage has become a ubiquitous countercultural symbol of rebellion and global insignia in popular culture.</p>
+                    <p id="bio-text-2">As a young medical student, Guevara traveled throughout South America and was radicalized by the poverty, hunger, and disease he witnessed. His burgeoning desire to help overturn what he saw as the capitalist exploitation of Latin America by the United States prompted his involvement in Guatemala's social reforms under President Jacobo Árbenz.</p>
+                    <p id="bio-text-3">Guevara rose to prominence as one of the key leaders of the Cuban Revolution, serving in various important posts in the new government. He also played a central role in guerrilla movements in other countries, most notably in Bolivia, where he was captured and executed in 1967.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline">
+        <h2 class="section-title" id="timeline-title">Life Timeline</h2>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">June 14, 1928</div>
+                <h3 class="timeline-title" id="timeline-1-title">Birth in Argentina</h3>
+                <p id="timeline-1-desc">Ernesto Guevara was born in Rosario, Argentina, to an upper-middle-class family.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1951-1952</div>
+                <h3 class="timeline-title" id="timeline-2-title">Motorcycle Diaries Journey</h3>
+                <p id="timeline-2-desc">Guevara embarked on a transformative motorcycle trip across South America with his friend Alberto Granado, witnessing poverty and social injustice that shaped his revolutionary ideals.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1953</div>
+                <h3 class="timeline-title" id="timeline-3-title">Graduation as Physician</h3>
+                <p id="timeline-3-desc">Guevara completed his medical studies at the University of Buenos Aires.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1954</div>
+                <h3 class="timeline-title" id="timeline-4-title">Guatemala and Political Awakening</h3>
+                <p id="timeline-4-desc">In Guatemala, Guevara witnessed the CIA-backed coup against President Jacobo Árbenz, which solidified his anti-imperialist views.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1955</div>
+                <h3 class="timeline-title" id="timeline-5-title">Meeting Fidel Castro</h3>
+                <p id="timeline-5-desc">Guevara met Fidel Castro in Mexico City and joined the 26th of July Movement to overthrow Cuban dictator Fulgencio Batista.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1956-1959</div>
+                <h3 class="timeline-title" id="timeline-6-title">Cuban Revolution</h3>
+                <p id="timeline-6-desc">Guevara played a key role as a guerrilla commander in the Cuban Revolution, leading troops in several important battles.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1959-1965</div>
+                <h3 class="timeline-title" id="timeline-7-title">Roles in Cuban Government</h3>
+                <p id="timeline-7-desc">After the revolution's success, Guevara served in numerous important positions including president of the National Bank and Minister of Industry.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">1965</div>
+                <h3 class="timeline-title" id="timeline-8-title">Departure from Cuba</h3>
+                <p id="timeline-8-desc">Guevara left Cuba to spread revolution in other parts of the world, first in the Congo and later in Bolivia.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-date">October 9, 1967</div>
+                <h3 class="timeline-title" id="timeline-9-title">Execution in Bolivia</h3>
+                <p id="timeline-9-desc">After being captured by Bolivian forces aided by the CIA, Guevara was executed in La Higuera, Bolivia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote" id="quote-text">"The revolution is not an apple that falls when it is ripe. You have to make it fall."</p>
+            <p class="quote-author">- Che Guevara</p>
+        </div>
+    </section>
+
+    <section class="audio-section">
+        <div class="container">
+            <h2 class="section-title" id="audio-title">Listen to Che's Story</h2>
+            <div class="audio-player">
+                <h3 class="audio-title" id="audio-subtitle">Audio Biography of Che Guevara</h3>
+                <audio controls>
+                    <source src="#" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <p id="audio-note">Audio content would be available in multiple languages</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title" id="gallery-title">Gallery</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Che_Guevara.jpg/640px-Che_Guevara.jpg" alt="Che Guevara portrait">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Che_Guevara_1960s.jpg/640px-Che_Guevara_1960s.jpg" alt="Che in the 1960s">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Che_Guevara_in_Tanzania_1965.jpg/640px-Che_Guevara_in_Tanzania_1965.jpg" alt="Che in Tanzania">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Che_Guevara_1964.jpg/640px-Che_Guevara_1964.jpg" alt="Che at UN">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Che_Guevara_Minister_of_Industry.jpg/640px-Che_Guevara_Minister_of_Industry.jpg" alt="Che as Minister">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Che_Guevara_Guerrillero_Heroico.jpg/640px-Che_Guevara_Guerrillero_Heroico.jpg" alt="Iconic Che image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p id="footer-text">Learn more about the life and legacy of Che Guevara</p>
+            <div class="footer-links">
+                <a href="#" id="link-books">Books</a>
+                <a href="#" id="link-documents">Documents</a>
+                <a href="#" id="link-museum">Museum</a>
+                <a href="#" id="link-about">About This Site</a>
+            </div>
+            <p>&copy; 2023 Che Guevara Educational Resource</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language data
+        const translations = {
+            en: {
+                "header-title": "Ernesto 'Che' Guevara",
+                "header-subtitle": "Revolutionary, Physician, Author, Guerrilla Leader",
+                "biography-title": "Biography",
+                "bio-text-1": "Ernesto 'Che' Guevara (1928-1967) was an Argentine Marxist revolutionary, physician, author, guerrilla leader, diplomat, and military theorist. A major figure of the Cuban Revolution, his stylized visage has become a ubiquitous countercultural symbol of rebellion and global insignia in popular culture.",
+                "bio-text-2": "As a young medical student, Guevara traveled throughout South America and was radicalized by the poverty, hunger, and disease he witnessed. His burgeoning desire to help overturn what he saw as the capitalist exploitation of Latin America by the United States prompted his involvement in Guatemala's social reforms under President Jacobo Árbenz.",
+                "bio-text-3": "Guevara rose to prominence as one of the key leaders of the Cuban Revolution, serving in various important posts in the new government. He also played a central role in guerrilla movements in other countries, most notably in Bolivia, where he was captured and executed in 1967.",
+                "timeline-title": "Life Timeline",
+                "timeline-1-title": "Birth in Argentina",
+                "timeline-1-desc": "Ernesto Guevara was born in Rosario, Argentina, to an upper-middle-class family.",
+                "timeline-2-title": "Motorcycle Diaries Journey",
+                "timeline-2-desc": "Guevara embarked on a transformative motorcycle trip across South America with his friend Alberto Granado, witnessing poverty and social injustice that shaped his revolutionary ideals.",
+                "timeline-3-title": "Graduation as Physician",
+                "timeline-3-desc": "Guevara completed his medical studies at the University of Buenos Aires.",
+                "timeline-4-title": "Guatemala and Political Awakening",
+                "timeline-4-desc": "In Guatemala, Guevara witnessed the CIA-backed coup against President Jacobo Árbenz, which solidified his anti-imperialist views.",
+                "timeline-5-title": "Meeting Fidel Castro",
+                "timeline-5-desc": "Guevara met Fidel Castro in Mexico City and joined the 26th of July Movement to overthrow Cuban dictator Fulgencio Batista.",
+                "timeline-6-title": "Cuban Revolution",
+                "timeline-6-desc": "Guevara played a key role as a guerrilla commander in the Cuban Revolution, leading troops in several important battles.",
+                "timeline-7-title": "Roles in Cuban Government",
+                "timeline-7-desc": "After the revolution's success, Guevara served in numerous important positions including president of the National Bank and Minister of Industry.",
+                "timeline-8-title": "Departure from Cuba",
+                "timeline-8-desc": "Guevara left Cuba to spread revolution in other parts of the world, first in the Congo and later in Bolivia.",
+                "timeline-9-title": "Execution in Bolivia",
+                "timeline-9-desc": "After being captured by Bolivian forces aided by the CIA, Guevara was executed in La Higuera, Bolivia.",
+                "quote-text": "\"The revolution is not an apple that falls when it is ripe. You have to make it fall.\"",
+                "audio-title": "Listen to Che's Story",
+                "audio-subtitle": "Audio Biography of Che Guevara",
+                "audio-note": "Audio content would be available in multiple languages",
+                "gallery-title": "Gallery",
+                "footer-text": "Learn more about the life and legacy of Che Guevara",
+                "link-books": "Books",
+                "link-documents": "Documents",
+                "link-museum": "Museum",
+                "link-about": "About This Site"
+            },
+            es: {
+                "header-title": "Ernesto 'Che' Guevara",
+                "header-subtitle": "Revolucionario, Médico, Autor, Líder Guerrillero",
+                "biography-title": "Biografía",
+                "bio-text-1": "Ernesto 'Che' Guevara (1928-1967) fue un revolucionario marxista argentino, médico, autor, líder guerrillero, diplomático y teórico militar. Figura clave de la Revolución Cubana, su efigie estilizada se ha convertido en un símbolo contracultural ubicuo de rebelión y un emblema global en la cultura popular.",
+                "bio-text-2": "Como joven estudiante de medicina, Guevara viajó por América del Sur y se radicalizó por la pobreza, el hambre y las enfermedades que presenció. Su creciente deseo de ayudar a derrocar lo que veía como la explotación capitalista de América Latina por parte de Estados Unidos lo impulsó a involucrarse en las reformas sociales de Guatemala bajo el presidente Jacobo Árbenz.",
+                "bio-text-3": "Guevara alcanzó prominencia como uno de los líderes clave de la Revolución Cubana, ocupando varios puestos importantes en el nuevo gobierno. También jugó un papel central en movimientos guerrilleros en otros países, más notablemente en Bolivia, donde fue capturado y ejecutado en 1967.",
+                "timeline-title": "Línea de Tiempo de Vida",
+                "timeline-1-title": "Nacimiento en Argentina",
+                "timeline-1-desc": "Ernesto Guevara nació en Rosario, Argentina, en el seno de una familia de clase media-alta.",
+                "timeline-2-title": "Viaje de los Diarios de Motocicleta",
+                "timeline-2-desc": "Guevara emprendió un viaje transformador en motocicleta por América del Sur con su amigo Alberto Granado, presenciando la pobreza y la injusticia social que moldearon sus ideales revolucionarios.",
+                "timeline-3-title": "Graduación como Médico",
+                "timeline-3-desc": "Guevara completó sus estudios de medicina en la Universidad de Buenos Aires.",
+                "timeline-4-title": "Guatemala y Despertar Político",
+                "timeline-4-desc": "En Guatemala, Guevara fue testigo del golpe de Estado respaldado por la CIA contra el presidente Jacobo Árbenz, lo que solidificó sus puntos de vista antiimperialistas.",
+                "timeline-5-title": "Encuentro con Fidel Castro",
+                "timeline-5-desc": "Guevara conoció a Fidel Castro en la Ciudad de México y se unió al Movimiento 26 de Julio para derrocar al dictador cubano Fulgencio Batista.",
+                "timeline-6-title": "Revolución Cubana",
+                "timeline-6-desc": "Guevara jugó un papel clave como comandante guerrillero en la Revolución Cubana, liderando tropas en varias batallas importantes.",
+                "timeline-7-title": "Roles en el Gobierno Cubano",
+                "timeline-7-desc": "Después del éxito de la revolución, Guevara ocupó numerosos puestos importantes, incluidos presidente del Banco Nacional y Ministro de Industria.",
+                "timeline-8-title": "Salida de Cuba",
+                "timeline-8-desc": "Guevara dejó Cuba para difundir la revolución en otras partes del mundo, primero en el Congo y luego en Bolivia.",
+                "timeline-9-title": "Ejecución en Bolivia",
+                "timeline-9-desc": "Después de ser capturado por fuerzas bolivianas con ayuda de la CIA, Guevara fue ejecutado en La Higuera, Bolivia.",
+                "quote-text": "\"La revolución no es una manzana que cae cuando está madura. Tienes que hacerla caer.\"",
+                "audio-title": "Escucha la Historia del Che",
+                "audio-subtitle": "Biografía en Audio de Che Guevara",
+                "audio-note": "El contenido de audio estaría disponible en varios idiomas",
+                "gallery-title": "Galería",
+                "footer-text": "Aprende más sobre la vida y el legado de Che Guevara",
+                "link-books": "Libros",
+                "link-documents": "Documentos",
+                "link-museum": "Museo",
+                "link-about": "Acerca de Este Sitio"
+            },
+            fr: {
+                "header-title": "Ernesto 'Che' Guevara",
+                "header-subtitle": "Révolutionnaire, Médecin, Auteur, Chef Guérillero",
+                "biography-title": "Biographie",
+                "bio-text-1": "Ernesto 'Che' Guevara (1928-1967) était un révolutionnaire marxiste argentin, médecin, auteur, chef guérillero, diplomate et théoricien militaire. Figure majeure de la révolution cubaine, son visage stylisé est devenu un symbole contre-culturel omniprésent de rébellion et un insigne mondial dans la culture populaire.",
+                "bio-text-2": "En tant que jeune étudiant en médecine, Guevara a voyagé à travers l'Amérique du Sud et a été radicalisé par la pauvreté, la faim et la maladie dont il a été témoin. Son désir croissant d'aider à renverser ce qu'il considérait comme l'exploitation capitaliste de l'Amérique latine par les États-Unis l'a incité à s'impliquer dans les réformes sociales du Guatemala sous le président Jacobo Árbenz.",
+                "bio-text-3": "Guevara est devenu célèbre comme l'un des principaux dirigeants de la révolution cubaine, occupant divers postes importants dans le nouveau gouvernement. Il a également joué un rôle central dans les mouvements de guérilla dans d'autres pays, notamment en Bolivie, où il a été capturé et exécuté en 1967.",
+                "timeline-title": "Chronologie de la Vie",
+                "timeline-1-title": "Naissance en Argentine",
+                "timeline-1-desc": "Ernesto Guevara est né à Rosario, en Argentine, dans une famille de la classe moyenne supérieure.",
+                "timeline-2-title": "Voyage du Carnet de Voyage",
+                "timeline-2-desc": "Guevara a entrepris un voyage transformateur en moto à travers l'Amérique du Sud avec son ami Alberto Granado, témoignant de la pauvreté et de l'injustice sociale qui ont façonné ses idéaux révolutionnaires.",
+                "timeline-3-title": "Diplôme de Médecin",
+                "timeline-3-desc": "Guevara a terminé ses études de médecine à l'Université de Buenos Aires.",
+                "timeline-4-title": "Guatemala et Éveil Politique",
+                "timeline-4-desc": "Au Guatemala, Guevara a été témoin du coup d'État soutenu par la CIA contre le président Jacobo Árbenz, ce qui a solidifié ses vues anti-impérialistes.",
+                "timeline-5-title": "Rencontre avec Fidel Castro",
+                "timeline-5-desc": "Guevara a rencontré Fidel Castro à Mexico et a rejoint le Mouvement du 26 juillet pour renverser le dictateur cubain Fulgencio Batista.",
+                "timeline-6-title": "Révolution Cubaine",
+                "timeline-6-desc": "Guevara a joué un rôle clé en tant que commandant guérillero dans la révolution cubaine, menant des troupes dans plusieurs batailles importantes.",
+                "timeline-7-title": "Rôles dans le Gouvernement Cubain",
+                "timeline-7-desc": "Après le succès de la révolution, Guevara a occupé de nombreux postes importants, notamment président de la Banque nationale et ministre de l'Industrie.",
+                "timeline-8-title": "Départ de Cuba",
+                "timeline-8-desc": "Guevara a quitté Cuba pour répandre la révolution dans d'autres parties du monde, d'abord au Congo puis en Bolivie.",
+                "timeline-9-title": "Exécution en Bolivie",
+                "timeline-9-desc": "Après avoir été capturé par des forces boliviennes aidées par la CIA, Guevara a été exécuté à La Higuera, en Bolivie.",
+                "quote-text": "\"La révolution n'est pas une pomme qui tombe quand elle est mûre. Vous devez la faire tomber.\"",
+                "audio-title": "Écoutez l'Histoire du Che",
+                "audio-subtitle": "Biographie Audio de Che Guevara",
+                "audio-note": "Le contenu audio serait disponible en plusieurs langues",
+                "gallery-title": "Galerie",
+                "footer-text": "En savoir plus sur la vie et l'héritage de Che Guevara",
+                "link-books": "Livres",
+                "link-documents": "Documents",
+                "link-museum": "Musée",
+                "link-about": "À Propos de Ce Site"
+            }
+            // Additional languages would be added here in a real implementation
+        };
+
+        // Language selector functionality
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            const selectedLanguage = this.value;
+            changeLanguage(selectedLanguage);
+        });
+
+        function changeLanguage(language) {
+            const elements = document.querySelectorAll('[id]');
+            elements.forEach(element => {
+                const id = element.id;
+                if (translations[language] && translations[language][id]) {
+                    element.textContent = translations[language][id];
+                }
+            });
+        }
+
+        // Initialize with English
+        changeLanguage('en');
+    </script>
+</body>
+</html>
